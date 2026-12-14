@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #07060b;
+  --fg: #ecebf3;
+  --muted: #8b8898;
+  --accent: #8b5cf6;
+  --accent-2: #a78bfa;
+  --line: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Inter, "Hind Siliguri", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+html[lang="bn"] body {
+  font-family: "Hind Siliguri", Inter, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* film grain */
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor,
+  body.has-cursor a,
+  body.has-cursor button,
+  body.has-cursor input,
+  body.has-cursor textarea,
+  body.has-cursor select {
+    cursor: none;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1400px] px-5 md:px-10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-muted;
+  }
+  .chip {
+    @apply rounded-full border border-line px-3 py-1 text-xs text-fg/80;
+  }
+  .btn {
+    @apply inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-medium transition-colors duration-300;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-2;
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 text-fg hover:border-accent hover:text-accent-2;
+  }
+  .field {
+    @apply w-full border-b border-white/15 bg-transparent py-4 text-lg outline-none transition-colors placeholder:text-muted/70 focus:border-accent;
+  }
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1.5px rgba(196, 181, 253, 0.55);
+  color: transparent;
+}
+.text-gradient {
+  background: linear-gradient(90deg, #c4b5fd, #8b5cf6 50%, #e9d5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* বাংলায় letter-spacing যুক্তাক্ষর ভেঙে দেয় — বন্ধ রাখি */
+html[lang="bn"] .eyebrow,
+html[lang="bn"] [class*="tracking-"] {
+  letter-spacing: 0 !important;
+}
+
+/* spotlight card */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(139, 92, 246, 0.22), transparent 60%);
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
