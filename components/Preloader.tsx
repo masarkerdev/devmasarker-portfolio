@@ -73,7 +73,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
 
       <div className="flex items-end justify-between">
         <div className="font-display text-[clamp(2.5rem,8vw,7rem)] font-bold leading-none">
-          {["Design.", "Code.", "Motion."].map((w) => (
+          {["Think.", "Solve.", "Build."].map((w) => (
             <div key={w} className="overflow-hidden">
               <span className="pl-word inline-block">{w}</span>
             </div>

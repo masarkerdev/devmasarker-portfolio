@@ -20,6 +20,10 @@ export const site = {
     { label: "WhatsApp", href: "https://wa.me/8801758099911" },
   ],
   skills: [
+    "AI Integration",
+    "LLM APIs",
+    "AI Automation",
+    "Prompt Engineering",
     "WordPress",
     "Elementor",
     "WooCommerce",

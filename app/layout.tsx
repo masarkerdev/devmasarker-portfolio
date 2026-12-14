@@ -5,12 +5,12 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — Freelance Web Developer`, template: `%s — ${site.name}` },
+  title: { default: `${site.name} — AI-focused Web Developer & Problem Solver`, template: `%s — ${site.name}` },
   description:
-    "Freelance web developer specialising in WordPress, Webflow and full-stack React / Node builds. 450+ websites delivered since 2015.",
+    "AI-focused web developer and problem solver. I turn business problems into fast, AI-powered websites and web apps — WordPress, Webflow and full-stack. 450+ projects since 2015.",
   openGraph: {
-    title: `${site.name} — Freelance Web Developer`,
-    description: "WordPress · Webflow · Full-stack. 450+ websites delivered since 2015.",
+    title: `${site.name} — AI-focused Web Developer & Problem Solver`,
+    description: "I solve problems with code & AI. WordPress · Webflow · Full-stack. 450+ projects since 2015.",
     type: "website",
   },
 };
